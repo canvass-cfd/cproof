@@ -22,9 +22,9 @@ pip install .
 ## Verify a receipt
 
 ```sh
-cproof verify rear_wing_v4.cproof --step rear_wing_v4.stp
-cproof verify naca0012_re6e6_aoa10.cproof
-cproof verify unconverged_run.cproof --allow-unconverged
+cproof verify receipt.cproof --step model.stp
+cproof verify receipt.cproof
+cproof verify receipt.cproof --allow-unconverged
 ```
 
 The command exits `0` on a passing receipt and `1` on any failure: bad signature,
