@@ -3,17 +3,25 @@ name = "cproof"
 version = "0.1.0"
 description = "Canvass CFD cryptographic simulation and wind-tunnel receipt verifier"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [
+    { name = "Canvass CFD", email = "admin@canvass.cfd" },
+]
 dependencies = [
     "cryptography>=43",
 ]
+
+[project.urls]
+Homepage = "https://canvass.cfd"
+Repository = "https://github.com/canvass-cfd/cproof"
 
 [project.scripts]
 cproof = "cproof.cli:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
