@@ -37,6 +37,22 @@ Print the schema description:
 cproof schema
 ```
 
+## See every verifier outcome
+
+```sh
+cproof demo
+cproof demo --out /tmp/cproof-demo
+```
+
+Writes sample receipts to the output directory (default `cproof-demo`) and prints
+the `cproof verify` report for each case: valid local (ZIP and `.cproof.json`),
+valid official benchmark, tampered payload, wrong STEP, unconverged (with and
+without `--allow-unconverged`), leaked licence, conservation defect, benchmark
+out of tolerance, benchmark error arithmetic mismatch, benchmark status
+mismatch, local receipt with a reference block, missing schema field, unknown
+official key, extra archive entry and unreadable file. Keys and trust lists are
+generated for the demo only and are not real Canvass data.
+
 ## Trust model
 
 Two Ed25519 tiers, no others:
@@ -59,7 +75,8 @@ the verifier does not pretend otherwise.
 - `cproof/schema.py` — the schema source of truth: version, field lists, validation
   and canonical JSON bytes for signing.
 - `cproof/verifier.py` — receipt loader and offline checks.
-- `cproof/cli.py` — `cproof verify` and `cproof schema`.
+- `cproof/cli.py` — `cproof verify`, `cproof schema` and `cproof demo`.
+- `cproof/demo.py` — sample receipt generator for `cproof demo`.
 - `cproof/keys.py` — official key and leaked-licence registries.
 - `cproof/data/official_benchmark_keys.json` — public benchmark root keys.
 - `cproof/data/leaked_licenses.json` — SHA-256 hashes of leaked `.lic` files.

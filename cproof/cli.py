@@ -240,6 +240,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser("schema", help="print the machine-readable .cproof schema")
+
+    demo = subparsers.add_parser(
+        "demo", help="write sample receipts and print the verifier output for each case"
+    )
+    demo.add_argument(
+        "--out",
+        default="cproof-demo",
+        help="directory for the sample receipts (default: cproof-demo)",
+    )
     return parser
 
 
@@ -254,6 +263,11 @@ def main(
     if args.command == "schema":
         print(json.dumps(describe_schema(), indent=2))
         return 0
+
+    if args.command == "demo":
+        from .demo import run_demo
+
+        return run_demo(args.out)
 
     if args.command == "verify":
         result = verify_receipt(

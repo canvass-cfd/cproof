@@ -94,7 +94,7 @@ def load_receipt(path: Path) -> _Loaded:
     except BundleError:
         raise
     except Exception as error:
-        raise BundleError(f"cannot read receipt: {error}") from error
+        raise BundleError(f"not a valid receipt: {error}") from error
     if not isinstance(manifest, dict):
         raise BundleError("manifest must be a JSON object")
     if "signature" not in manifest or not isinstance(manifest["signature"], dict):

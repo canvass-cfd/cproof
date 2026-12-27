@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from cproof import __version__
 from cproof.cli import main
 
 from conftest import (
@@ -24,7 +25,7 @@ def test_cli_verify_local_pass(tmp_path: Path, local_key, store, capsys) -> None
     output = capsys.readouterr().out
 
     assert code == 0
-    assert "cproof v0.1.0 — Canvass CFD Result Verifier (MIT)" in output
+    assert f"cproof v{__version__} — Canvass CFD Result Verifier (MIT)" in output
     assert "Licence       ACTIVE" in output
     assert "Signature     VALID (Ed25519)" in output
     assert "STEP Hash     MATCH" in output
