@@ -10,6 +10,12 @@ verifier. It has no solver code, geometry kernels or private keys.
 ## Install
 
 ```sh
+pip install cproof
+```
+
+Or from a checked-out copy:
+
+```sh
 pip install .
 ```
 
